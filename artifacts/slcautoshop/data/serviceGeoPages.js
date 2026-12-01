@@ -2124,4 +2124,80 @@ Object.entries(CONTENT).forEach(([serviceKey, svc]) => {
   });
 });
 
+// CTR test, cohort 4. Per-page overrides only. Do not edit these five
+// service+city pages again for 4 weeks after they go live.
+const HOURS_LINE = 'Hours are Mon-Fri 9:00 AM-5:30 PM, Saturday by appointment, Sunday closed.';
+const VISIT_LINE = 'Call (801) 485-4089 to describe the problem. The car is inspected before any price is given. ' + HOURS_LINE;
+
+function shopLead(cityName, distance, driveTime) {
+  return "Scott's Auto & Clutch Repair is at 144 W Crystal Ave in South Salt Lake. From " + cityName + ', the shop is ' + distance + ' away, about a ' + driveTime + ' drive.';
+}
+
+const PAGE_OVERRIDES = {
+  'brake-service-near-taylorsville-ut': {
+    metaTitle: "Brake Repair near Taylorsville, UT | Scott's Auto",
+    metaDesc: 'Brake repair at 144 W Crystal Ave in South Salt Lake, 5 miles from Taylorsville. Call (801) 485-4089.',
+    heading: 'Brake Repair near Taylorsville, UT',
+    serviceBlurb: 'We inspect the brakes and repair pads, rotors, calipers, and hydraulic problems.',
+    distanceLabel: '5 miles',
+    driveLabel: '10 min'
+  },
+  'transmission-repair-near-taylorsville-ut': {
+    metaTitle: "Transmission Repair near Taylorsville, UT | Scott's Auto",
+    metaDesc: 'Transmission repair at 144 W Crystal Ave in South Salt Lake, 5 miles from Taylorsville. Call (801) 485-4089.',
+    heading: 'Transmission Repair near Taylorsville, UT',
+    serviceBlurb: 'We diagnose slipping, hard shifts, and delayed engagement, and we repair the transmission problem the inspection finds.',
+    distanceLabel: '5 miles',
+    driveLabel: '10 min'
+  },
+  'check-engine-light-engine-repair-near-taylorsville-ut': {
+    metaTitle: "Check Engine Light near Taylorsville, UT | Scott's Auto",
+    metaDesc: 'Check engine light diagnosis at 144 W Crystal Ave in South Salt Lake, 5 miles from Taylorsville. Call (801) 485-4089.',
+    heading: 'Check Engine Light Repair near Taylorsville, UT',
+    serviceBlurb: 'We diagnose check engine lights and repair the engine problem the inspection finds. A stored code shows which system triggered; it does not name the part.',
+    distanceLabel: '5 miles',
+    driveLabel: '10 min',
+    faqEdits: [
+      {
+        q: 'How much does check engine light diagnosis cost?',
+        a: 'We scan the codes, review the live data, and inspect the car before any price is given. You decide whether to proceed.'
+      },
+      {
+        q: 'Do you just read the code or actually find the problem?',
+        a: 'We find the problem. A code only identifies the triggered system, not the cause. We use the code as the starting point, then pull live sensor data and inspect the relevant system to confirm what is actually wrong before recommending a repair.'
+      }
+    ]
+  },
+  'brake-service-near-riverton-ut': {
+    metaTitle: "Brake Repair near Riverton, UT | Scott's Auto",
+    metaDesc: 'Brake repair at 144 W Crystal Ave in South Salt Lake, 12 miles from Riverton. Call (801) 485-4089.',
+    heading: 'Brake Repair near Riverton, UT',
+    serviceBlurb: 'We inspect the brakes and repair pads, rotors, calipers, and hydraulic problems.',
+    distanceLabel: '12 miles',
+    driveLabel: '16 min'
+  }
+};
+
+serviceGeoPages.forEach(page => {
+  const override = PAGE_OVERRIDES[page.slug];
+  if (!override) return;
+  if (page.distance !== override.distanceLabel || page.driveTime !== override.driveLabel) {
+    throw new Error('Cohort 4 distance does not match the page for ' + page.slug);
+  }
+  const paragraphs = [
+    shopLead(page.locationName, override.distanceLabel, override.driveLabel),
+    override.serviceBlurb,
+    VISIT_LINE
+  ];
+  page.metaTitle = override.metaTitle;
+  page.metaDesc = override.metaDesc;
+  page.heading = override.heading;
+  page.intro = paragraphs.join(' ');
+  page.introParagraphs = paragraphs;
+  page.localContent = '';
+  page.localTip = '';
+  page.openingOverride = true;
+  if (override.faqEdits) page.faqEdits = override.faqEdits;
+});
+
 module.exports = serviceGeoPages;

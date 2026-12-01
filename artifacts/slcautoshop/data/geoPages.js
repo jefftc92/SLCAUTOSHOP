@@ -301,4 +301,22 @@ geoPages.forEach(g => {
   g.metaDesc  = gm ? gm.d : "Expert clutch repair near " + g.locationName + ", UT. " + g.distance + " from our South Salt Lake shop. Clutch specialists since 1990. Call (801) 485-4089.";
 });
 
+// CTR test, cohort 4. Taylorsville clutch only. Do not edit again for 4 weeks after it goes live.
+const taylorsvilleClutch = geoPages.find(g => g.slug === 'clutch-repair-near-taylorsville-ut');
+if (taylorsvilleClutch) {
+  const paragraphs = [
+    "Scott's Auto & Clutch Repair is at 144 W Crystal Ave in South Salt Lake. From Taylorsville, the shop is 5 miles away, about a 10 min drive.",
+    'We repair slipping, grinding, and hard-to-shift clutches. We check the clutch and the hydraulic system before recommending parts.',
+    'Call (801) 485-4089 to describe the problem. The car is inspected before any price is given. Hours are Mon-Fri 9:00 AM-5:30 PM, Saturday by appointment, Sunday closed.'
+  ];
+  taylorsvilleClutch.metaTitle = "Clutch Repair near Taylorsville, UT | Scott's Auto";
+  taylorsvilleClutch.metaDesc = 'Clutch repair at 144 W Crystal Ave in South Salt Lake, 5 miles from Taylorsville. Call (801) 485-4089.';
+  taylorsvilleClutch.heading = 'Clutch Repair near Taylorsville, UT';
+  taylorsvilleClutch.intro = paragraphs.join(' ');
+  taylorsvilleClutch.introParagraphs = paragraphs;
+  taylorsvilleClutch.localContent = '';
+  taylorsvilleClutch.localTip = '';
+  taylorsvilleClutch.openingOverride = true;
+}
+
 module.exports = geoPages;

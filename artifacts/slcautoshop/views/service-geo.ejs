@@ -12,7 +12,11 @@
   <div class="page-hero-bg"></div>
   <div class="container">
     <h1><%= geo.heading %></h1>
-    <% if (typeof serviceHero !== 'undefined' && serviceHero) { %>
+    <% if (geo.openingOverride) { %>
+    <% (geo.introParagraphs || [geo.intro]).forEach(function (para) { %>
+    <p><%= para %></p>
+    <% }); %>
+    <% } else if (typeof serviceHero !== 'undefined' && serviceHero) { %>
     <p><%= serviceHero %> Our shop is in South Salt Lake. Use Get Directions to plan your trip from <%= geo.locationName %>.</p>
     <% if (geo.hasLocalContext && geo.intro) { %><p><%= geo.intro %></p><% } %>
     <% } else if (geo.hasLocalContext) { %>
@@ -43,7 +47,7 @@
 <!-- ── Section 1: Shop Info + Map (white) ────────────────────────────────── -->
 <section class="content-section">
   <div class="container">
-    <% if (geo.hasLocalContext) { %>
+    <% if (geo.hasLocalContext && !geo.openingOverride) { %>
     <h2>Why <%= geo.locationName %> Drivers Trust Us for <%= geo.serviceFullName %></h2>
     <div class="prose mw-700">
       <p><%= geo.localContent %></p>
@@ -117,7 +121,7 @@
 </section>
 
 <!-- ── Section 3: Why [City] Drivers Need [Service] (white) ──────────────── -->
-<% if (!geo.hasLocalContext && geo.localContent) { %>
+<% if (!geo.openingOverride && !geo.hasLocalContext && geo.localContent) { %>
 <section class="content-section">
   <div class="container">
     <h2>About <%= geo.serviceFullName %> for <%= geo.locationName %> Drivers</h2>
