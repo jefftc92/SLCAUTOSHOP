@@ -1,0 +1,60 @@
+<!-- Shared shop-info + embedded Google map. Expects: geo, site. Optional locals:
+     mapHeading, mapAltBg (bool), sinceLabel, sinceValue. -->
+<section class="content-section<%= (typeof mapAltBg !== 'undefined' && mapAltBg) ? ' alt-bg' : '' %>">
+  <div class="container">
+    <h2><%= (typeof mapHeading !== 'undefined' && mapHeading) ? mapHeading : ('Find Us From ' + geo.locationName) %></h2>
+    <div class="loc-shop-grid mt-6">
+      <div class="loc-shop-info">
+        <% if (geo.directions) { %><p><strong>Getting here:</strong> <%= geo.directions %></p><% } %>
+        <% if (geo.logisticsNote) { %><p class="mt-4"><%= geo.logisticsNote %></p><% } %>
+        <div class="loc-shop-details">
+          <div class="loc-detail-item">
+            <span class="loc-detail-label">Address</span>
+            <span class="loc-detail-value"><a href="<%= site.directionsUrl %>" target="_blank" rel="noopener"><%= site.fullAddress %></a></span>
+          </div>
+          <div class="loc-detail-item">
+            <span class="loc-detail-label">Hours</span>
+            <span class="loc-detail-value"><%= site.hours %> · <%= site.satHours %> · <%= site.sunHours %></span>
+          </div>
+          <div class="loc-detail-item">
+            <span class="loc-detail-label">From <%= geo.locationName %></span>
+            <span class="loc-detail-value"><%= geo.distance %> &mdash; about <%= geo.driveTime %> drive</span>
+          </div>
+          <div class="loc-detail-item">
+            <span class="loc-detail-label"><%= (typeof sinceLabel !== 'undefined' && sinceLabel) ? sinceLabel : 'In Business Since' %></span>
+            <span class="loc-detail-value"><%= (typeof sinceValue !== 'undefined' && sinceValue) ? sinceValue : '1990, over 35 years serving the Salt Lake Valley' %></span>
+          </div>
+        </div>
+        <div class="loc-shop-actions">
+          <a href="<%= site.directionsUrl %>" class="btn btn-primary" target="_blank" rel="noopener">Get Directions</a>
+          <a href="tel:<%= site.phoneTel %>" class="btn btn-secondary">Call <%= site.phone %></a>
+        </div>
+      </div>
+      <div class="loc-shop-map">
+        <iframe
+          src="https://maps.google.com/maps?q=144+W+Crystal+Ave,+South+Salt+Lake,+UT+84115&output=embed&hl=en&z=15"
+          width="100%"
+          height="100%"
+          class="map-embed map-embed--md"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Scott's Auto & Clutch Repair, <%= geo.locationName %> customers">
+        </iframe>
+      </div>
+    </div>
+    <% if (geo.landmarks && geo.landmarks.length) { %>
+    <div class="landmarks-grid mt-7">
+      <% geo.landmarks.forEach(function (lm) { %>
+      <div class="landmark-card">
+        <div class="landmark-header">
+          <h3><%= lm.name %></h3>
+          <span class="landmark-distance"><%= lm.distance %></span>
+        </div>
+        <p class="landmark-tip"><%= lm.tip %></p>
+      </div>
+      <% }) %>
+    </div>
+    <% } %>
+  </div>
+</section>
