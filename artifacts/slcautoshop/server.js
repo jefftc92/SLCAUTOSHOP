@@ -626,7 +626,7 @@ app.get('/services/:slug', (req, res) => {
             "@context": "https://schema.org",
             "@type": "Service",
             "serviceType": "Clutch Repair & Replacement",
-            "name": "Clutch Repair Near " + geo.locationName + ", UT",
+            "name": geo.heading,
             "description": geo.intro,
             "provider": { "@type": "AutoRepair", "@id": site.domain + "/#business" },
             "areaServed": {
@@ -645,9 +645,13 @@ app.get('/services/:slug', (req, res) => {
     if (serviceGeo) {
       const mainService = services.find(s => s.slug === serviceGeo.mainServiceSlug);
       // Pull FAQs from the main service so FAQPage schema fires on geo pages too
-      const geoPageFaqs = (mainService && mainService.faq && mainService.faq.length > 0)
+      let geoPageFaqs = (mainService && mainService.faq && mainService.faq.length > 0)
         ? mainService.faq
         : (serviceFaqs[serviceGeo.mainServiceSlug] || []);
+      if (serviceGeo.faqEdits && serviceGeo.faqEdits.length) {
+        const edits = new Map(serviceGeo.faqEdits.map(item => [item.q, item.a]));
+        geoPageFaqs = geoPageFaqs.map(item => edits.has(item.q) ? { q: item.q, a: edits.get(item.q) } : item);
+      }
       return res.render('service-geo', {
         activePage: 'services',
         metaTitle: serviceGeo.metaTitle,
@@ -675,7 +679,7 @@ app.get('/services/:slug', (req, res) => {
             "@context": "https://schema.org",
             "@type": "Service",
             "serviceType": serviceGeo.serviceFullName,
-            "name": serviceGeo.serviceFullName + " Near " + serviceGeo.locationName + ", UT",
+            "name": serviceGeo.heading,
             "provider": { "@type": "AutoRepair", "@id": site.domain + "/#business" },
             "areaServed": {
               "@type": "City",

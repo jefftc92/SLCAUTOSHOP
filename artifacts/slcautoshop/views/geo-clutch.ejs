@@ -7,8 +7,14 @@
   <div class="page-hero-bg"></div>
   <div class="container">
     <h1><%= geo.heading %></h1>
+    <% if (geo.openingOverride) { %>
+    <% (geo.introParagraphs || [geo.intro]).forEach(function (para) { %>
+    <p><%= para %></p>
+    <% }); %>
+    <% } else { %>
     <% if (typeof serviceHero !== 'undefined' && serviceHero) { %><p><%= serviceHero %></p><% } %>
     <p><%= geo.intro %></p>
+    <% } %>
     <div class="hero-buttons">
       <a href="tel:<%= site.phoneTel %>" class="btn btn-primary">Call <%= site.phone %></a>
       <a href="sms:<%= site.phoneSms %>" class="btn btn-secondary">Text Us</a>
@@ -92,6 +98,7 @@
 </section>
 
 <!-- ── Section 3: Why [City] Drivers Need Specialists (white) ─────────────── -->
+<% if (!geo.openingOverride && geo.localContent) { %>
 <section class="content-section">
   <div class="container">
     <h2>Why <%= geo.locationName %> Drivers Need Clutch Specialists</h2>
@@ -105,6 +112,7 @@
     <% } %>
   </div>
 </section>
+<% } %>
 
 <!-- ── Section 4: How We Handle It — Process Steps (alt-bg) ──────────────── -->
 <% var processSteps = clutchService.process || []; %>

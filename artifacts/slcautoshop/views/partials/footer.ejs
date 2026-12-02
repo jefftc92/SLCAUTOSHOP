@@ -57,7 +57,8 @@
 
       <div class="footer-bottom">
         <div class="footer-perks">
-          <% site.perks.forEach(function(p){ %><span>&#10003; <%= p %></span><% }); %>
+          <% var visiblePerks = site.perks; if (typeof geo !== 'undefined' && geo && geo.openingOverride) { visiblePerks = site.perks.filter(function (p) { return !/free\s+(inspection|diagnosis|estimate)/i.test(p); }); } %>
+          <% visiblePerks.forEach(function(p){ %><span>&#10003; <%= p %></span><% }); %>
         </div>
         <a href="tel:<%= site.phoneTel %>" class="btn btn-primary">Call Now: <%= site.phone %></a>
         <div class="footer-links">

@@ -337,7 +337,7 @@ const geoFaqMap = {
   'clutch-repair-near-taylorsville-ut': [
     {q:"How should I use the clutch when merging onto the freeway?",a:"Merging does not require a special clutch-saving shift pattern. Choose a gear and speed appropriate for the vehicle and traffic, and fully release the clutch after shifting. Have new slipping or shuddering checked."},
     {q:'How far is the drive to your shop from Taylorsville?',a:"Our shop is at 144 W Crystal Ave in South Salt Lake. Use the Get Directions link for the route and travel time from your starting point in Taylorsville. Call before leaving to confirm an appointment."},
-    {q:'My clutch shudders when I accelerate from the 4700 South lights. What does that mean?',a:"Shudder when moving away from a stop can involve clutch friction surfaces, mounts, or other components. Note whether it happens when the vehicle is cold, warm, or carrying a load so we can check it under similar conditions."}
+    {q:'My clutch shudders when I pull away from a stop. What does that mean?',a:"Shudder when moving away from a stop can involve clutch friction surfaces, mounts, or other components. Note whether it happens when the vehicle is cold, warm, or carrying a load so we can check it under similar conditions."}
   ],
   'clutch-repair-near-west-valley-city-ut': [
     {q:'Can event traffic near USANA Amphitheatre actually damage a clutch in one evening?',a:"Prolonged slipping in slow traffic can overheat a clutch. A burning smell warrants attention, but it does not establish that the clutch was damaged in one evening or identify the component involved."},
