@@ -1208,11 +1208,20 @@ const LASTMOD = {
   locations:       gitMtime('data/locations.js'),
   geoPages:        gitMtime('data/geoPages.js'),
   serviceGeoPages: gitMtime('data/serviceGeoPages.js'),
+  serviceRichPages: gitMtime('data/serviceRichPages.js'),
   vehicleBrands:   gitMtime('data/vehicleBrandContent.js'),
   vehicleModels:   gitMtime('data/vehicleModels.js'),
   site:            gitMtime('data/site.js'),
   reviews:         gitMtime('data/reviews.json'),
 };
+// Pages whose content comes from the rich-content layer were last changed on the
+// newer of their base data file and serviceRichPages.js, so their sitemap lastmod
+// reflects the actual edit date rather than the bulk data file's.
+function pageLastmod(slug, baseLastmod) {
+  return getServiceRichPage(slug)
+    ? [baseLastmod, LASTMOD.serviceRichPages].sort().pop()
+    : baseLastmod;
+}
 // Most recent change across all content — used for the sitemap index and core pages
 const LASTMOD_SITE   = Object.values(LASTMOD).sort().pop();
 const LASTMOD_STABLE = '2025-01-15'; // legal pages — manually bumped when the actual policy changes
@@ -1232,8 +1241,8 @@ function getSitemapEntries() {
   add('/vehicle-brands', '0.8', 'weekly', LASTMOD.vehicleBrands);
 
   services.forEach(s => add('/services/' + s.slug, '0.8', 'monthly', LASTMOD.services));
-  geoPages.forEach(g => add('/services/' + g.slug, '0.8', 'monthly', LASTMOD.geoPages));
-  serviceGeoPages.forEach(g => add('/services/' + g.slug, '0.7', 'monthly', LASTMOD.serviceGeoPages));
+  geoPages.forEach(g => add('/services/' + g.slug, '0.8', 'monthly', pageLastmod(g.slug, LASTMOD.geoPages)));
+  serviceGeoPages.forEach(g => add('/services/' + g.slug, '0.7', 'monthly', pageLastmod(g.slug, LASTMOD.serviceGeoPages)));
   locations.forEach(l => add('/locations/' + l.slug, '0.9', 'monthly', LASTMOD.locations));
   symptoms.forEach(s => add('/symptoms/' + s.slug, '0.8', 'monthly', LASTMOD.symptoms));
   vehicleBrands.forEach(v => {
@@ -1281,8 +1290,8 @@ const SUB_SITEMAPS = [
 // lastmod per sub-sitemap — the latest mtime across the data it contains
 const SUB_SITEMAP_LASTMOD = {
   'sitemap-core.xml':           LASTMOD_SITE,
-  'sitemap-services.xml':       [LASTMOD.services, LASTMOD.geoPages].sort().pop(),
-  'sitemap-service-areas.xml':  LASTMOD.serviceGeoPages,
+  'sitemap-services.xml':       [LASTMOD.services, LASTMOD.geoPages, LASTMOD.serviceRichPages].sort().pop(),
+  'sitemap-service-areas.xml':  [LASTMOD.serviceGeoPages, LASTMOD.serviceRichPages].sort().pop(),
   'sitemap-locations.xml':      LASTMOD.locations,
   'sitemap-symptoms.xml':       LASTMOD.symptoms,
   'sitemap-vehicles.xml':       LASTMOD.vehicleBrands,
@@ -1318,13 +1327,13 @@ sitemapRoute('/sitemap-core.xml', () => [
 sitemapRoute('/sitemap-services.xml', () => {
   const entries = [];
   services.forEach(s => entries.push({ path: '/services/' + s.slug, priority: '0.8', freq: 'monthly', lastmod: LASTMOD.services }));
-  geoPages.forEach(g => entries.push({ path: '/services/' + g.slug, priority: '0.8', freq: 'monthly', lastmod: LASTMOD.geoPages }));
+  geoPages.forEach(g => entries.push({ path: '/services/' + g.slug, priority: '0.8', freq: 'monthly', lastmod: pageLastmod(g.slug, LASTMOD.geoPages) }));
   return entries;
 });
 
 // Service × area: the 240 service-geo combo pages (15 services × 16 cities)
 sitemapRoute('/sitemap-service-areas.xml', () =>
-  serviceGeoPages.map(g => ({ path: '/services/' + g.slug, priority: '0.7', freq: 'monthly', lastmod: LASTMOD.serviceGeoPages }))
+  serviceGeoPages.map(g => ({ path: '/services/' + g.slug, priority: '0.7', freq: 'monthly', lastmod: pageLastmod(g.slug, LASTMOD.serviceGeoPages) }))
 );
 
 // Locations: individual location detail pages
