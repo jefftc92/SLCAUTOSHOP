@@ -5,6 +5,7 @@
 
 const serviceRichPages = {
   'brake-service-near-taylorsville-ut': {
+    reviewKeywords: ['brake', 'rotor', 'pad'],
     heroTagline: 'Honest Quotes, No Upsells',
     heroParagraphs: [
       `There is a tire chain or oil-change shop on every corner of 5400 South and Redwood Road. Taylorsville drivers still make the 10-minute drive east to Scott's Auto & Clutch Repair for one simple reason: we don't pressure you into parts you don't need once your wheels are off.`,
@@ -71,6 +72,7 @@ const serviceRichPages = {
   },
 
   'transmission-repair-near-taylorsville-ut': {
+    reviewKeywords: ['transmission', 'trans ', 'driveline', 'shift'],
     heroParagraphs: [
       `When your transmission starts slipping, shifting hard, or hesitating, the first thought is always the same: "Am I about to get hit with a $5,000 bill?"`,
       `Taylorsville drivers skip the dealerships and transmission chains and make the 10-minute drive east to Scott's Auto & Clutch Repair because we don't jump straight to selling you a rebuild. Many transmission problems come down to old fluid, a bad sensor, or a single worn part that costs a fraction of a replacement. We test-drive your car, run a computer scan, check the fluid, and show you what is actually wrong before we quote a dollar.`
@@ -141,6 +143,7 @@ const serviceRichPages = {
   },
 
   'check-engine-light-engine-repair-near-taylorsville-ut': {
+    reviewKeywords: ['check engine', 'engine light', 'engine', 'misfire', 'code', 'diagnos'],
     heroTagline: 'Real Answers, Not Guesswork',
     heroParagraphs: [
       `There are plenty of repair shops and national chains along 5400 South and Redwood Road. Taylorsville drivers still make the 10-minute drive east to Scott's Auto & Clutch Repair because we take the time to properly inspect your car before recommending parts.`,
@@ -214,6 +217,7 @@ const serviceRichPages = {
   },
 
   'clutch-repair-near-taylorsville-ut': {
+    reviewKeywords: ['clutch', 'flywheel', 'gear', 'shift'],
     heroTagline: 'Dedicated Clutch Specialists Since 1990',
     heroParagraphs: [
       `Manual transmissions are getting rarer, and plenty of general repair chains along 5400 South and Redwood Road barely work on them anymore. Taylorsville drivers make the 10-minute drive east to Scott's Auto & Clutch Repair because clutches are literally in our name.`,
@@ -287,6 +291,7 @@ const serviceRichPages = {
   },
 
   'brake-service-near-riverton-ut': {
+    reviewKeywords: ['brake', 'rotor', 'pad'],
     heroTagline: 'Honest Brake Work Worth the Drive North',
     heroParagraphs: [
       `Between the tire chains and oil-change shops along 12600 South and Redwood Road and the dealerships in Sandy and Draper, Riverton drivers have plenty of close options for brake work. People still make the 16-minute drive north on I-15 to Scott's Auto & Clutch Repair in South Salt Lake because we don't pressure you into parts you don't need once your wheels are off.`,

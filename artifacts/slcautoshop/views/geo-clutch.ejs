@@ -46,13 +46,19 @@
     <% (sec.paragraphs || []).forEach(function (p) { %><div class="prose mw-760"><p><%= p %></p></div><% }); %>
     <% if (sec.bullets && sec.bullets.length) { %>
       <% if (typeof sec.bullets[0] === 'string') { %>
-      <ul class="rich-checklist mt-5">
+      <ul class="rich-checklist mt-6">
         <% sec.bullets.forEach(function (b) { %><li><%= b %></li><% }); %>
       </ul>
-      <% } else { %>
-      <ul class="rich-list mt-5">
+      <% } else if (sec.layout === 'list') { %>
+      <ul class="rich-list mt-6">
         <% sec.bullets.forEach(function (b) { %><li><strong><%= b.title %></strong> <%= b.text %></li><% }); %>
       </ul>
+      <% } else { %>
+      <div class="values-grid mt-6">
+        <% sec.bullets.forEach(function (b) { %>
+        <div class="value-card"><h3><%= b.title %></h3><p><%= b.text %></p></div>
+        <% }); %>
+      </div>
       <% } %>
     <% } %>
     <% (sec.afterParagraphs || []).forEach(function (p) { %><div class="prose mw-760 mt-5 rich-callout"><p><%- p %></p></div><% }); %>
@@ -66,6 +72,8 @@
   </div>
 </section>
 <% }); %>
+<%- include('partials/geo-shop-map', { mapHeading: "Visit Scott's From " + geo.locationName, sinceLabel: 'Specializing in Clutch Since', sinceValue: '1990, over 35 years', mapAltBg: richContent.sections.length % 2 === 1 }) %>
+<%- include('partials/geo-related-links') %>
 <% } else { %>
 <!-- ── Section 1: Shop Info + Map (white) ────────────────────────────────── -->
 <section class="content-section">

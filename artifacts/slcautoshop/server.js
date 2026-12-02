@@ -46,6 +46,25 @@ function pickReviews(count) {
   }));
 }
 
+// Like pickReviews, but leads with reviews that actually mention the page's
+// service (by keyword) so a brake page shows brake reviews first, then fills
+// the rest with other strong reviews. Falls back cleanly when few or none match.
+function pickReviewsFor(keywords, count) {
+  const kws = (keywords || []).map(k => k.toLowerCase());
+  const shuffle = arr => arr.slice().sort(() => Math.random() - 0.5);
+  const relevant = kws.length
+    ? allReviews.filter(r => kws.some(k => r.text.toLowerCase().includes(k)))
+    : [];
+  const relevantSet = new Set(relevant);
+  const others = allReviews.filter(r => !relevantSet.has(r));
+  const ordered = [...shuffle(relevant), ...shuffle(others)].slice(0, count);
+  return ordered.map(r => ({
+    name: r.author,
+    initial: r.author.charAt(0).toUpperCase(),
+    quote: r.text
+  }));
+}
+
 // Shared LocalBusiness entity — referenced on every inner page so Google
 // can tie every URL back to the physical shop without re-crawling the homepage.
 const businessSchema = {
@@ -620,7 +639,9 @@ app.get('/services/:slug', (req, res) => {
         serviceHero: getServiceHero('clutch-repair', geo.locationName),
         pageFaqs: clutchFaqs,
         faqTitle: 'Frequently Asked Questions: Clutch Repair Near ' + geo.locationName,
-        pageTestimonials: pickReviews(1 + Math.floor(Math.random() * 2)),
+        pageTestimonials: (richContent && richContent.reviewKeywords)
+          ? pickReviewsFor(richContent.reviewKeywords, 3)
+          : pickReviews(1 + Math.floor(Math.random() * 2)),
         structuredData: [
           businessSchema,
           {
@@ -678,7 +699,9 @@ app.get('/services/:slug', (req, res) => {
         serviceHero: getServiceHero(serviceGeo.serviceKey, serviceGeo.locationName),
         pageFaqs: geoPageFaqs,
         faqTitle: 'Frequently Asked Questions: ' + serviceGeo.serviceFullName + ' Near ' + serviceGeo.locationName,
-        pageTestimonials: pickReviews(2 + Math.floor(Math.random() * 2)),
+        pageTestimonials: (richContent && richContent.reviewKeywords)
+          ? pickReviewsFor(richContent.reviewKeywords, 3)
+          : pickReviews(2 + Math.floor(Math.random() * 2)),
         structuredData: [
           businessSchema,
           {
