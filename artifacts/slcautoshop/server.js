@@ -15,6 +15,7 @@ const { getContent: getBrandContent } = require('./data/vehicleBrandContent');
 const { serviceFaqs, getSymptomFaqs, getLocationFaqs, getGeoFaqs } = require('./data/pageFaqs');
 const { getLocationSeoContent } = require('./data/locationSeoContent');
 const { getServiceHero } = require('./data/serviceHeros');
+const { getServiceRichPage } = require('./data/serviceRichPages');
 const geoPages = require('./data/geoPages');
 const serviceGeoPages = require('./data/serviceGeoPages');
 const allReviews = require('./data/reviews.json');
@@ -600,15 +601,24 @@ app.get('/services/:slug', (req, res) => {
     const geo = geoPages.find(g => g.slug === req.params.slug);
     if (geo) {
       const clutchService = services.find(s => s.slug === 'clutch-repair-near-south-salt-lake-ut');
+      // Rich, trust-first body for selected clutch pages (supersedes the default layout).
+      const richContent = getServiceRichPage(geo.slug);
+      let clutchFaqs = getGeoFaqs(geo);
+      if (richContent && richContent.faqOverride && richContent.faqOverride.length) {
+        clutchFaqs = richContent.faqOverride;
+      } else if (richContent && richContent.faqAddition) {
+        clutchFaqs = [richContent.faqAddition, ...clutchFaqs];
+      }
       return res.render('geo-clutch', {
         activePage: 'services',
         metaTitle: geo.metaTitle,
         metaDesc: geo.metaDesc,
         canonical: '/services/' + geo.slug,
         geo,
+        richContent: richContent || null,
         clutchService,
         serviceHero: getServiceHero('clutch-repair', geo.locationName),
-        pageFaqs: getGeoFaqs(geo),
+        pageFaqs: clutchFaqs,
         faqTitle: 'Frequently Asked Questions: Clutch Repair Near ' + geo.locationName,
         pageTestimonials: pickReviews(1 + Math.floor(Math.random() * 2)),
         structuredData: [
@@ -636,7 +646,7 @@ app.get('/services/:slug', (req, res) => {
             },
             "url": site.domain + "/services/" + geo.slug
           },
-          ...faqPageSchema(getGeoFaqs(geo))
+          ...faqPageSchema(clutchFaqs)
         ]
       });
     }
@@ -652,12 +662,18 @@ app.get('/services/:slug', (req, res) => {
         const edits = new Map(serviceGeo.faqEdits.map(item => [item.q, item.a]));
         geoPageFaqs = geoPageFaqs.map(item => edits.has(item.q) ? { q: item.q, a: edits.get(item.q) } : item);
       }
+      // Rich, trust-first page body for selected pages (supersedes the default layout).
+      const richContent = getServiceRichPage(serviceGeo.slug);
+      if (richContent && richContent.faqAddition) {
+        geoPageFaqs = [richContent.faqAddition, ...geoPageFaqs];
+      }
       return res.render('service-geo', {
         activePage: 'services',
         metaTitle: serviceGeo.metaTitle,
         metaDesc: serviceGeo.metaDesc,
         canonical: '/services/' + serviceGeo.slug,
         geo: serviceGeo,
+        richContent: richContent || null,
         mainService: mainService || null,
         serviceHero: getServiceHero(serviceGeo.serviceKey, serviceGeo.locationName),
         pageFaqs: geoPageFaqs,
