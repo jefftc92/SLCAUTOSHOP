@@ -87,7 +87,7 @@ const services = [
       },
       {
         title: "Grinding When Shifting",
-        desc: "Grinding into gear means the clutch isn't fully disengaging, could be hydraulics, the cable, or the throw-out bearing.",
+        desc: "Grinding into gear means the clutch isn't fully disengaging. This could be hydraulics, the cable, or the throw-out bearing.",
         symptomSlug: "grinding-when-shifting"
       },
       {
