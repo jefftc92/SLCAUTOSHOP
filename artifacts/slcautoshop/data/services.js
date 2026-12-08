@@ -1045,9 +1045,9 @@ const services = [
     shortDefinition: "Your exhaust system routes engine gases safely out of the vehicle and keeps it from being too loud. A hole, crack, or loose section can make the exhaust noticeably louder, cause a smell inside the car, or even fail an emissions test. If you can smell exhaust in the cabin, that's a safety issue worth addressing right away. See our service page for what we inspect from the engine to the tailpipe.",
     image: "/assets/exhaust-400-B277Cfgd.webp",
     heroImage: "/assets/exhaust-400-B277Cfgd.webp",
-    metaTitle: "Exhaust Repair Salt Lake | Scott's Auto & Clutch Repair",
-    heading: "Exhaust Repair in Salt Lake City",
-    metaDesc: "Loud exhaust or fumes in the cabin? We find the leak and weld it when a weld will hold. South Salt Lake shop since 1990. (801) 485-4089.",
+    metaTitle: "Exhaust & Muffler Repair | South Salt Lake, UT | Scott's",
+    heading: "Exhaust & Muffler Repair in South Salt Lake",
+    metaDesc: "Loud exhaust, a rattle, or a whole-system quote? We find the bad section and weld it when a weld will hold. South Salt Lake. (801) 485-4089.",
     heroIntro: "Exhaust louder than it should be, or fumes in the cabin? We put the car on a lift, find the leak, and weld the pipe when the metal around it is still good. The shop is at 144 W Crystal Ave in South Salt Lake, family-owned since 1990. Call (801) 485-4089.",
     intro: "",
     hideServicesSection: true,
@@ -1153,11 +1153,23 @@ const services = [
         heading: "Is Exhaust Smell Inside the Cabin an Emergency?",
         paras: [
           "An exhaust smell in the cabin is a safety issue, not a comfort issue. Carbon monoxide is odorless, but the exhaust smell that comes with it is not. If you're smelling exhaust inside the vehicle, treat it as urgent. A loud exhaust that you're managing by turning up the radio is getting worse, and a broken hanger that's been ignored will eventually crack the flex pipe and turn a cheap hanger replacement into a more involved repair.",
-          "The most common reasons drivers come in are a louder exhaust note than usual, a ticking sound from the engine area especially when cold, exhaust smell inside the cabin, a rattling or dragging sound from underneath, a failed emissions test, or a check engine light with O2 sensor or lean codes. Any of those is worth a free diagnosis. We'll tell you exactly what's going on before recommending anything."
+          "The most common reasons drivers come in are a louder exhaust note than usual, a ticking sound from the engine area especially when cold, exhaust smell inside the cabin, a rattling or dragging sound from underneath, a failed emissions test, or a check engine light with O2 sensor or lean codes. Tell us what you are hearing or smelling. We inspect the car and explain what we found before we quote a price."
         ]
       }
     ],
     faq: [
+      {
+        q: "A muffler shop quoted me a whole new exhaust. Do I need it?",
+        a: "Often no. A loud exhaust is often one hole, a separated joint, a bad muffler, or a broken hanger. We put the car on a lift, find the failed piece, and quote that. If the pipe around it is still solid, we weld it in-house instead of selling you the whole system."
+      },
+      {
+        q: "Is a rattle under the car always the muffler?",
+        a: "No. A rattle is often a broken hanger, a loose heat shield, or a pipe hitting the underbody. A muffler that is actually blown tends to get louder, not just rattle. We inspect the whole system before we recommend parts."
+      },
+      {
+        q: "I smell exhaust inside the car. Is it safe to drive to the shop?",
+        a: "Treat fumes in the cabin as urgent. Exhaust smell can come with carbon monoxide. Call (801) 485-4089 and tell us what you smell. If you are lightheaded or the smell is strong with the windows up, do not keep driving. If the repair totals over $1,000, we cover the tow."
+      },
       {
         q: "How do I know if I have an exhaust leak?",
         a: "The most common signs are a louder exhaust note than usual, a ticking sound from under the hood (especially when cold), or a check engine light with lean-code or O2 sensor codes. A sudden increase in volume after a bump usually means a joint separated or a hanger broke."
@@ -1204,12 +1216,12 @@ const services = [
         value: "Same day for most exhaust repairs; same day for welded patches and hangers"
       },
       {
-        label: "Free Diagnosis",
-        value: "Yes. We identify the leak source before quoting any work"
+        label: "Inspected Before Quote",
+        value: "Yes. We find the leak before any price is quoted"
       },
       {
         label: "In-House Welding",
-        value: "Yes. One of the few independent shops in Salt Lake with welding capability for exhaust work"
+        value: "Yes. Exhaust welding is done in our shop"
       },
       {
         label: "Includes",
@@ -1243,9 +1255,9 @@ const services = [
     shortDefinition: "The catalytic converter is a part in your exhaust system that cleans up harmful gases before they leave your tailpipe, it's required to pass a Utah emissions test. A warning light with a P0420 code or a failed emissions test often points here, but the root cause matters before replacing it. We also install protective shields, since catalytic converter theft is common in the Salt Lake area. See our service page for how we diagnose the problem.",
     image: "/assets/catalytic-400-2YczmCtR.webp",
     heroImage: "/assets/catalytic-400-2YczmCtR.webp",
-    metaTitle: "Catalytic Converter Repair | Scott's Auto & Clutch Repair",
-    heading: "Catalytic Converter Repair in Salt Lake City",
-    metaDesc: "Check engine light or a failed emissions test? Catalytic converter repair in South Salt Lake. We check sensors before replacing it. (801) 485-4089.",
+    metaTitle: "Catalytic Converter Repair Near Me | South Salt Lake | Scott's",
+    heading: "Catalytic Converter Repair in South Salt Lake",
+    metaDesc: "Failed emissions or a catalytic code? We check sensors, leaks, and gaskets before replacing the converter. South Salt Lake. (801) 485-4089.",
     heroIntro: "Check engine light, a rotten-egg smell, or a failed emissions test? We read the code and check the oxygen sensors before we tell you the converter has to come out. The shop is at 144 W Crystal Ave in South Salt Lake, family-owned since 1990. Call (801) 485-4089.",
     intro: "",
     hideServicesSection: true,
@@ -1266,8 +1278,8 @@ const services = [
         desc: "We install anti-theft shields to protect your catalytic converter, a common target for theft in the Salt Lake Valley."
       },
       {
-        title: "Emissions Compliance",
-        desc: "We use converters that meet Utah emissions requirements and verify the vehicle passes before returning it."
+        title: "Emissions Repair",
+        desc: "We repair the converter, sensor, and exhaust faults that cause an emissions failure. We do not perform the official emissions test."
       },
       {
         title: "Check Upstream First",
@@ -1300,7 +1312,7 @@ const services = [
       {
         step: 5,
         title: "Verification",
-        desc: "We verify proper operation and emissions compliance."
+        desc: "We verify the repair. You take the car back to the testing station. We do not perform the official emissions test."
       }
     ],
     commonIssues: [
@@ -1347,12 +1359,28 @@ const services = [
       {
         heading: "What Happens If You Keep Driving with a Bad Catalytic Converter?",
         paras: [
-          "A P0420 code or failed emissions test is the obvious trigger, but waiting until you fail inspection costs you the test fee and the time. A sulfur smell from the exhaust is worth having checked before the problem progresses. If your converter was stolen, the exhaust is loud and the vehicle needs service before it can pass emissions. Driving with a damaged or missing converter sends unfiltered exhaust out the tailpipe and, on some vehicles, can allow exhaust gases into the cabin.",
-          "The most common reasons drivers come in are a check engine light with P0420 or P0430, a rotten egg smell from the exhaust, a failed Utah emissions test, a loud exhaust after a suspected theft, or an exhaust smell in the cabin. Any of those is worth a free diagnosis. We'll tell you exactly what's going on before recommending anything."
+          "A P0420 code or failed emissions test is the obvious trigger. A sulfur smell from the exhaust is worth having checked before the problem progresses. If your converter was stolen, the exhaust is loud and the vehicle needs service before it can pass emissions. Driving with a damaged or missing converter sends unfiltered exhaust out the tailpipe and can allow exhaust gases into the cabin.",
+          "The most common reasons drivers come in are a check engine light with P0420 or P0430, a rotten egg smell from the exhaust, a failed Utah emissions test, a loud exhaust after a suspected theft, or an exhaust smell in the cabin. Tell us the code or what the test station said. We inspect the car and explain what we found before we quote a price."
         ]
       }
     ],
     faq: [
+      {
+        q: "A shop quoted me a new catalytic converter. Do I need it?",
+        a: "A converter quote is common after a failed emissions test or a P0420 or P0430 code, and it is often the wrong part. The real problem can be an oxygen sensor, an exhaust leak, a gasket, or an engine issue that would ruin a new converter. Call (801) 485-4089 or text us the code and what they quoted. We inspect the car and give you a written quote before any work starts."
+      },
+      {
+        q: "Do you do emissions testing?",
+        a: "No. We do not perform the official emissions test. We inspect the converter, oxygen sensors, and exhaust, then repair the fault the inspection finds so you can go back to the testing station."
+      },
+      {
+        q: "My converter was cut off. Can I drive the car to you?",
+        a: "Call (801) 485-4089 before you drive it. A missing converter is loud, and a short trip on surface streets may be possible. If the car is not safe to drive and the repair totals over $1,000, we cover the tow to 144 W Crystal Ave."
+      },
+      {
+        q: "Will you replace the whole exhaust if the converter is bad?",
+        a: "Not if the rest of the system is sound. Muffler shops often quote a full system with the converter. We replace the converter when the inspection shows it has failed, and we weld or repair a pipe, gasket, or hanger when that is the actual problem."
+      },
       {
         q: "Does P0420 always mean a new catalytic converter?",
         a: "No. P0420 means converter efficiency is below threshold, which can result from the converter itself or from upstream conditions: rich fuel trim, misfires, a failing O2 sensor, or an exhaust leak. We verify the root cause before recommending a replacement. Installing a new converter on an unresolved engine condition will fail the new part."
@@ -1363,7 +1391,7 @@ const services = [
       },
       {
         q: "Is it worth installing an anti-theft shield?",
-        a: "For vehicles that are common theft targets (Toyota Prius, Honda Element, older Toyota trucks), absolutely. The shield cost is a fraction of what converter replacement costs. We can tell you whether your specific vehicle is a frequent target in this area."
+        a: "If your vehicle is one thieves go after in the Salt Lake Valley, yes. A shield costs less than another converter. Call us and we can tell you whether theft is a common problem for the vehicle you drive."
       },
       {
         q: "How does a catalytic converter actually work, and what damages it?",
@@ -1371,7 +1399,7 @@ const services = [
       },
       {
         q: "What do you check before recommending a converter replacement?",
-        a: "We check fuel trims, O2 sensor response quality (upstream and downstream separately), freeze-frame misfire data from when the code set, and for exhaust leaks upstream that could introduce air near the sensor. Only after ruling out those conditions do we recommend the converter. This prevents replacing a $400 to $1,200 part on an engine that will fail it again."
+        a: "We check fuel trims, O2 sensor response quality (upstream and downstream separately), freeze-frame misfire data from when the code set, and for exhaust leaks upstream that could introduce air near the sensor. Only after ruling out those conditions do we recommend the converter. This keeps us from replacing a converter on an engine that will fail it again."
       },
       {
         q: "How do anti-theft shields work?",
@@ -1403,8 +1431,8 @@ const services = [
         value: "Same day in most cases"
       },
       {
-        label: "Free Diagnosis",
-        value: "Yes. We read and interpret all O2 sensor and catalyst efficiency codes before recommending replacement"
+        label: "Inspected Before Quote",
+        value: "Yes. We check O2 sensors and catalyst efficiency before any price is quoted"
       },
       {
         label: "Includes",
@@ -1412,7 +1440,7 @@ const services = [
       },
       {
         label: "Emissions Repair",
-        value: "Yes. We repair failures tied to catalytic converter efficiency for Utah emissions testing"
+        value: "We repair converter and sensor faults that cause an emissions failure. We do not perform the official emissions test"
       },
       {
         label: "Most Common Issue",

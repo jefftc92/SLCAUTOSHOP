@@ -3,7 +3,8 @@
     <h2><%= typeof ctaTitle !== 'undefined' ? ctaTitle : 'Ready for Quality Auto Repair?' %></h2>
     <p><%= typeof ctaDesc !== 'undefined' ? ctaDesc : "Contact Scott's Auto & Clutch Repair today for honest service and expert repairs." %></p>
     <ul class="cta-perks">
-      <% var visiblePerks = site.perks; if (typeof geo !== 'undefined' && geo && geo.openingOverride) { visiblePerks = site.perks.filter(function (p) { return !/free\s+(inspection|diagnosis|estimate)/i.test(p); }); } %>
+      <% var hideFreeOffers = (typeof geo !== 'undefined' && geo && geo.openingOverride) || (typeof suppressFreeOffers !== 'undefined' && suppressFreeOffers); %>
+      <% var visiblePerks = hideFreeOffers ? site.perks.filter(function (p) { return !/free\s+(inspection|diagnosis|estimate)/i.test(p); }) : site.perks; %>
       <% visiblePerks.forEach(function(p){ %><li><%= p %></li><% }); %>
     </ul>
     <div class="cta-buttons">

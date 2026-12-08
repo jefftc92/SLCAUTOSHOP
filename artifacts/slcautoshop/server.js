@@ -738,6 +738,8 @@ app.get('/services/:slug', (req, res) => {
     ? service.relatedSlugs.map(slug => services.find(s => s.slug === slug)).filter(Boolean)
     : [];
 
+  const richContent = getServiceRichPage(service.slug);
+
   const schemaList = [
       {
         "@context": "https://schema.org",
@@ -745,7 +747,7 @@ app.get('/services/:slug', (req, res) => {
         "name": service.fullName,
         "serviceType": service.fullName,
         "category": "Automotive Repair",
-        "description": service.intro,
+        "description": richContent ? service.metaDesc : service.intro,
         "url": site.domain + "/services/" + service.slug,
         "provider": { "@type": "AutoRepair", "@id": site.domain + "/#business" },
         "areaServed": { "@type": "City", "name": "South Salt Lake, UT" },
@@ -781,10 +783,13 @@ app.get('/services/:slug', (req, res) => {
     canonical: '/services/' + service.slug,
     service,
     relatedServices,
+    richContent: richContent || null,
     structuredData: schemaList,
     pageFaqs: allFaqs,
     faqTitle: 'Frequently Asked Questions: ' + service.fullName,
-    pageTestimonials: pickReviews(4 + Math.floor(Math.random() * 3))
+    pageTestimonials: (richContent && richContent.reviewKeywords)
+      ? pickReviewsFor(richContent.reviewKeywords, 3)
+      : pickReviews(4 + Math.floor(Math.random() * 3))
   });
 });
 
@@ -1263,7 +1268,7 @@ function getSitemapEntries() {
   add('/symptoms', '0.9', 'weekly', LASTMOD.symptoms);
   add('/vehicle-brands', '0.8', 'weekly', LASTMOD.vehicleBrands);
 
-  services.forEach(s => add('/services/' + s.slug, '0.8', 'monthly', LASTMOD.services));
+  services.forEach(s => add('/services/' + s.slug, '0.8', 'monthly', pageLastmod(s.slug, LASTMOD.services)));
   geoPages.forEach(g => add('/services/' + g.slug, '0.8', 'monthly', pageLastmod(g.slug, LASTMOD.geoPages)));
   serviceGeoPages.forEach(g => add('/services/' + g.slug, '0.7', 'monthly', pageLastmod(g.slug, LASTMOD.serviceGeoPages)));
   locations.forEach(l => add('/locations/' + l.slug, '0.9', 'monthly', LASTMOD.locations));
@@ -1349,7 +1354,7 @@ sitemapRoute('/sitemap-core.xml', () => [
 // Services: individual service detail pages + clutch geo pages
 sitemapRoute('/sitemap-services.xml', () => {
   const entries = [];
-  services.forEach(s => entries.push({ path: '/services/' + s.slug, priority: '0.8', freq: 'monthly', lastmod: LASTMOD.services }));
+  services.forEach(s => entries.push({ path: '/services/' + s.slug, priority: '0.8', freq: 'monthly', lastmod: pageLastmod(s.slug, LASTMOD.services) }));
   geoPages.forEach(g => entries.push({ path: '/services/' + g.slug, priority: '0.8', freq: 'monthly', lastmod: pageLastmod(g.slug, LASTMOD.geoPages) }));
   return entries;
 });

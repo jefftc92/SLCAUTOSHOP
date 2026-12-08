@@ -7,17 +7,69 @@
   <div class="page-hero-bg"></div>
   <div class="container">
     <h1><%= service.heading || service.metaTitle %></h1>
-    <% if (service.heroIntro) { %>
+    <% if (typeof richContent !== 'undefined' && richContent) { %>
+    <% if (richContent.heroTagline) { %><p class="hero-tagline"><%= richContent.heroTagline %></p><% } %>
+    <% richContent.heroParagraphs.forEach(function (para) { %><p><%= para %></p><% }); %>
+    <% if (richContent.heroBullets && richContent.heroBullets.length) { %>
+    <ul class="rich-perks">
+      <% richContent.heroBullets.forEach(function (b) { %>
+      <li><% if (b && typeof b === 'object') { %><strong><%= b.title %></strong> <%= b.text %><% } else { %><%= b %><% } %></li>
+      <% }); %>
+    </ul>
+    <% } %>
+    <% } else if (service.heroIntro) { %>
     <p class="hero-intro"><%= service.heroIntro %></p>
     <% } %>
     <div class="hero-buttons">
+      <% if (typeof richContent !== 'undefined' && richContent && richContent.heroCtas && richContent.heroCtas.length) { %>
+      <% richContent.heroCtas.forEach(function (c) { %><a href="<%= c.href %>" class="btn <%= c.primary ? 'btn-primary' : 'btn-secondary' %>"><%= c.label %></a><% }); %>
+      <% } else { %>
       <a href="tel:<%= site.phoneTel %>" class="btn btn-primary">Call <%= site.phone %></a>
       <a href="sms:<%= site.phoneSms %>" class="btn btn-secondary">Text Us</a>
+      <% } %>
     </div>
   </div>
 </section>
 
 <% var _sec = 0; %>
+<% var hasRich = typeof richContent !== 'undefined' && richContent; %>
+
+<% if (hasRich) { %>
+<% richContent.sections.forEach(function (sec, i) { %>
+<section class="content-section<%= i % 2 === 0 ? '' : ' alt-bg' %> rich-section">
+  <div class="container">
+    <h2><%= sec.heading %></h2>
+    <% if (sec.intro) { %><p class="section-subtitle mw-760"><%= sec.intro %></p><% } %>
+    <% (sec.paragraphs || []).forEach(function (p) { %><div class="prose mw-760"><p><%= p %></p></div><% }); %>
+    <% if (sec.bullets && sec.bullets.length) { %>
+      <% if (typeof sec.bullets[0] === 'string') { %>
+      <ul class="rich-checklist mt-6">
+        <% sec.bullets.forEach(function (b) { %><li><%= b %></li><% }); %>
+      </ul>
+      <% } else if (sec.layout === 'list') { %>
+      <ul class="rich-list mt-6">
+        <% sec.bullets.forEach(function (b) { %><li><strong><%= b.title %></strong> <%= b.text %></li><% }); %>
+      </ul>
+      <% } else { %>
+      <div class="values-grid mt-6">
+        <% sec.bullets.forEach(function (b) { %>
+        <div class="value-card"><h3><%= b.title %></h3><p><%= b.text %></p></div>
+        <% }); %>
+      </div>
+      <% } %>
+    <% } %>
+    <% (sec.afterParagraphs || []).forEach(function (p) { %><div class="prose mw-760 mt-5 rich-callout"><p><%- p %></p></div><% }); %>
+    <% if (sec.link) { %><div class="mt-6"><a href="<%= sec.link.href %>" class="btn btn-outline"><%= sec.link.text %> &rarr;</a></div><% } %>
+    <% if (sec.ctas && sec.ctas.length) { %>
+    <div class="hero-buttons mt-6">
+      <% sec.ctas.forEach(function (c) { %><a href="<%= c.href %>" class="btn <%= c.primary ? 'btn-primary' : 'btn-secondary' %>"><%= c.label %></a><% }); %>
+    </div>
+    <% } %>
+    <% if (sec.hoursLine) { %><p class="rich-hours mt-4"><%= sec.hoursLine %></p><% } %>
+  </div>
+</section>
+<% }); %>
+<% } else { %>
 
 <% if (service.shortDefinition) { %>
 <section class="content-section<%= _sec++ % 2 ? ' alt-bg' : '' %>">
@@ -176,10 +228,14 @@
 </section>
 <% } %>
 
-<section class="content-section<%= _sec++ % 2 ? ' alt-bg' : '' %>">
+<% } %>
+
+<section class="content-section<%= hasRich ? (richContent.sections.length % 2 === 1 ? ' alt-bg' : '') : (_sec++ % 2 ? ' alt-bg' : '') %>">
   <div class="container">
     <h2>Where to Find Us</h2>
+    <% if (!hasRich) { %>
     <p>Scott's Auto &amp; Clutch Repair is located at 144 W Crystal Ave in South Salt Lake, centrally positioned in the valley, within 15 minutes of most Salt Lake City zip codes. Easy to reach from I-15, serving drivers from Millcreek, Murray, Draper, Sandy, West Jordan, Taylorsville, and across the greater Salt Lake area.</p>
+    <% } %>
     <div class="symptom-location-grid mt-6">
       <div class="symptom-location-info">
         <div class="location-detail">
@@ -235,7 +291,7 @@
   </div>
 </section>
 
-<% if (service.commonIssues && service.commonIssues.length) { %>
+<% if (!hasRich && service.commonIssues && service.commonIssues.length) { %>
 <section class="content-section<%= _sec++ % 2 ? ' alt-bg' : '' %>">
   <div class="container">
     <h2>Symptoms That Bring Drivers In</h2>
@@ -258,10 +314,7 @@
 </section>
 <% } %>
 
-<% var faqAlt = !!(service.commonIssues && service.commonIssues.length); %>
-<%- include('partials/faq') %>
-
-<% if (relatedServices && relatedServices.length) { %>
+<% if (hasRich && relatedServices && relatedServices.length) { %>
 <section class="content-section alt-bg">
   <div class="container">
     <h2>Related Services</h2>
@@ -278,8 +331,37 @@
 </section>
 <% } %>
 
+<% if (hasRich) { %>
 <%- include('partials/testimonials') %>
+<% } %>
 
-<% var ctaTitle = "Get a " + service.name + " Estimate"; var ctaDesc = "Contact Scott's Auto & Clutch Repair today for a free diagnosis. We'll get your vehicle running right."; %>
+<% var faqAlt = hasRich ? (richContent.sections.length % 2 === 0) : !!(service.commonIssues && service.commonIssues.length); %>
+<%- include('partials/faq') %>
+
+<% if (!hasRich && relatedServices && relatedServices.length) { %>
+<section class="content-section alt-bg">
+  <div class="container">
+    <h2>Related Services</h2>
+    <div class="services-grid small">
+      <% relatedServices.forEach(rs => { %>
+      <a href="/services/<%= rs.slug %>" class="service-card">
+        <h3><%= rs.name %></h3>
+        <span class="card-p"><%= rs.shortDesc %></span>
+        <span class="card-link">View service</span>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<% if (!hasRich) { %>
+<%- include('partials/testimonials') %>
+<% } %>
+
+<% if (hasRich) { %>
+<%- include('partials/cta', { ctaTitle: 'Need ' + service.heading + '?', ctaDesc: 'Call or text (801) 485-4089. We inspect the car before we quote a price. Mon-Fri 9:00 AM to 5:30 PM. Saturday by appointment. Sunday closed.', suppressFreeOffers: true }) %>
+<% } else { %>
 <%- include('partials/cta') %>
+<% } %>
 <%- include('partials/footer') %>

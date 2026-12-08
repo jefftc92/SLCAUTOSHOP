@@ -1,7 +1,8 @@
 'use strict';
-// Rich, trust-first page content for selected service+city pages, keyed by slug.
-// Rendered by views/service-geo.ejs when geo.richContent is present. {{CITY}} is
-// not used here; copy is authored per page. Bullets may be a string or {title,text}.
+// Rich, trust-first page content for selected pages, keyed by slug.
+// Service+city pages render through views/service-geo.ejs. The South Salt Lake
+// service pages that have an entry here render through views/service-detail.ejs.
+// {{CITY}} is not used; copy is authored per page. Bullets may be a string or {title,text}.
 
 const serviceRichPages = {
   'brake-service-near-taylorsville-ut': {
@@ -357,6 +358,137 @@ const serviceRichPages = {
       q: 'Is it worth driving 16 minutes from Riverton to South Salt Lake for brake repair?',
       a: `For most Riverton drivers, it is an easy trip straight up I-15 to the 3300 South exit, especially if you already commute north for work. Customers make the short drive because we inspect your brakes for free before quoting, don't push parts you don't need, charge 20% to 40% less than dealerships, and back every repair with a 2-year parts and labor warranty. If your car isn't safe to drive over, we also cover the tow on repairs over $1,000.`
     }
+  },
+
+  'catalytic-converter-service-near-south-salt-lake-ut': {
+    reviewKeywords: ['catalytic', 'converter', 'emissions', 'exhaust'],
+    heroTagline: 'Diagnosis First, Converter Last',
+    heroParagraphs: [
+      `When a catalytic code pops up, or the emissions test fails, the quote you hear first is almost always a new converter. That is one of the most expensive parts under the car, and a lot of the time it is not the part that failed.`,
+      `South Salt Lake drivers bring that quote to Scott's Auto & Clutch Repair because we don't start with a converter. A P0420 or P0430, a rotten-egg smell, or a failed test can be an oxygen sensor, an exhaust leak, a gasket, or an engine problem that would ruin a new converter. We inspect the car, show you what is actually wrong, and write the quote before any work starts. Rates are typically 20% to 40% less than dealers. Every repair carries a 2-year parts and labor warranty from a shop family-owned since 1990.`
+    ],
+    heroBullets: [
+      { title: 'Least Expensive Fix First', text: 'we check the O2 sensors, gaskets, and exhaust leaks before anyone talks about a new converter' },
+      { title: '20% to 40% Less Than Dealer Rates', text: 'with a written quote upfront' },
+      { title: '2-Year Parts and Labor Warranty', text: 'family-owned in South Salt Lake since 1990' },
+      { title: 'Free Towing', text: 'on any repair over $1,000' }
+    ],
+    heroCtas: [
+      { label: 'Call (801) 485-4089 for a Straight Answer', href: 'tel:+18014854089', primary: true },
+      { label: 'Text Us About Your Converter', href: 'sms:8014854089' }
+    ],
+    sections: [
+      {
+        heading: 'Why a Catalytic Code Is Not an Automatic Converter Job',
+        paragraphs: [`Muffler shops along State Street and 3300 South, and the dealers off I-15, often treat a catalytic code as a converter sale. Replacing the converter when a pipe, a gasket, a hanger, or an O2 sensor is the real problem does not fix the car. The new converter can fail the same way.`],
+        bullets: [
+          { title: `We Don't Sell a Converter for a Sensor or a Leak`, text: `A check engine light with a catalytic code names a system, not a part. We check the oxygen sensors, look for leaks and bad gaskets, and see whether the engine is running in a way that would cook a new converter. If a sensor, a pipe, or a gasket is the problem, that is the quote.` },
+          { title: 'No Whole Exhaust for One Bad Piece', text: 'Some shops attach a full system to the converter quote because that is what they stock. We weld in-house. If the pipe around the failure is still solid, we repair that section. If the converter itself is bad, we replace the converter.' },
+          { title: 'The Cause Gets Fixed Before a New Converter Goes On', text: 'A misfire or a rich-running engine will ruin the next converter the same way it ruined this one. We find that cause first so you are not paying for the same part twice.' },
+          { title: 'You Talk to the People Doing the Work', text: 'No commission at the front counter and no surprise shop fees. We have been family-owned at 144 W Crystal Ave since 1990.' }
+        ],
+        afterParagraphs: [`<strong>Already holding a big converter quote?</strong> Don't pay for a replacement until you get a second opinion. Call (801) 485-4089 or text us the code and what the other shop found. We will inspect the car, tell you whether it is the converter or something smaller, and give you a written quote before any work starts.`]
+      },
+      {
+        heading: 'What to Tell Us When You Call',
+        intro: 'A few details on the phone save a lot of guessing once the car is here:',
+        bullets: [
+          { title: 'The code or the test result', text: 'Did the emissions test fail, or is the check engine light on with a P0420 or P0430?' },
+          { title: 'What you smell or hear', text: 'Rotten-egg smell, a new rattle under the car, or exhaust noise that showed up overnight.' },
+          { title: 'What the other shop quoted', text: 'Converter only, converter plus sensors, or a whole exhaust system.' }
+        ]
+      },
+      {
+        heading: 'What Our Catalytic Converter Inspection and Service Covers',
+        intro: 'Every visit starts with an inspection before any price is quoted. We do not perform the official emissions test. We repair the fault the inspection finds, including pipes, gaskets, and hangers when those are the actual problem. The work includes:',
+        bullets: [
+          'Catalytic Converter Replacement',
+          'O2 Sensor Replacement',
+          'Anti-Theft Shield Installation',
+          'Emissions Repair',
+          'Exhaust Welding'
+        ],
+        link: { text: 'See Exhaust Repair Details', href: '/services/exhaust-repair-near-south-salt-lake-ut' }
+      },
+      {
+        heading: 'Just off I-15 and 3300 South. A Straight Answer Before You Buy a Converter.',
+        paragraphs: [
+          'We are at 144 W Crystal Ave, South Salt Lake, UT 84115, between I-15 and State Street, a few minutes from the 3300 South exit. I-80 joins I-15 just north of here. Use Get Directions for the turns from wherever you are starting.',
+          'If the light is on or you just failed emissions, call before you pay for a converter somewhere else. If the converter was cut off and the car is not safe to drive, call first. Repairs over $1,000 include the tow to our shop.'
+        ],
+        ctas: [
+          { label: 'Call (801) 485-4089', href: 'tel:+18014854089', primary: true },
+          { label: 'Text Us Now', href: 'sms:8014854089' }
+        ],
+        hoursLine: 'Mon-Fri 9:00 AM to 5:30 PM | Sat by appointment | Free towing on repairs over $1,000'
+      }
+    ]
+  },
+
+  'exhaust-repair-near-south-salt-lake-ut': {
+    reviewKeywords: ['exhaust', 'muffler', 'weld', 'catalytic'],
+    heroTagline: 'Fix the Section That Failed',
+    heroParagraphs: [
+      `A loud exhaust, a rattle under the car, or fumes in the cabin usually gets one answer at a muffler chain: replace the whole system. A lot of the time the problem is one pipe, a gasket, a hanger, or the muffler, and the rest of the exhaust is fine.`,
+      `Scott's Auto & Clutch Repair is at 144 W Crystal Ave in South Salt Lake, between I-15 and State Street, a few minutes from the 3300 South exit. We put the car on a lift, find the actual leak, and weld the section when the metal around it is still good. You get a written quote before any work starts. Rates are typically 20% to 40% less than dealers, with a 2-year parts and labor warranty. Family-owned since 1990.`
+    ],
+    heroBullets: [
+      { title: 'Least Expensive Fix First', text: 'we check the pipe, gasket, hanger, and muffler before quoting a whole system' },
+      { title: 'In-House Welding', text: 'repair the bad section when the pipe around it is still solid' },
+      { title: '20% to 40% Less Than Dealer Rates', text: 'with a written quote upfront' },
+      { title: '2-Year Parts and Labor Warranty', text: 'family-owned in South Salt Lake since 1990' }
+    ],
+    heroCtas: [
+      { label: 'Call (801) 485-4089 for a Straight Answer', href: 'tel:+18014854089', primary: true },
+      { label: 'Text Us About Your Exhaust', href: 'sms:8014854089' }
+    ],
+    sections: [
+      {
+        heading: 'Why Muffler Shops Quote a Whole System for One Hole',
+        paragraphs: ['Dealers and muffler chains along State Street, 3300 South, and the I-15 corridor often price exhaust by the system. A broken hanger, a bad gasket, or a small hole turns into a quote for a whole new exhaust. You pay for pipe that was still good.'],
+        bullets: [
+          { title: `We Don't Replace the Whole System for One Hole`, text: 'Chains quote a full exhaust because that is what they stock. We inspect from the manifold to the tailpipe, show you the spot that failed, and quote that spot. If a weld will hold, we weld it here.' },
+          { title: 'A Hanger or a Gasket Is Not a Muffler Job', text: 'A rattle is often a broken hanger or a loose heat shield. A tick on a cold start is often the manifold or a gasket. Those are smaller repairs. We do not roll them into a muffler and pipe package.' },
+          { title: 'Fumes in the Cabin Get Treated as Urgent', text: 'Exhaust smell inside the car is a safety problem. Call (801) 485-4089 and tell us what you smell before you keep driving with the windows up.' },
+          { title: 'You Talk to the People Fixing the Car', text: 'Family-owned in South Salt Lake since 1990. No commission counter and no surprise shop fees.' }
+        ],
+        afterParagraphs: [`<strong>Just got a whole-system quote for a loud exhaust?</strong> Call (801) 485-4089 or text us what they found. We will inspect the car and tell you whether it is a pipe, a gasket, a hanger, a muffler, or a section that actually needs to be replaced. Written quote before any work starts.`]
+      },
+      {
+        heading: 'What to Tell Us When You Call',
+        intro: 'A few details help us narrow it down before the car goes on the lift:',
+        bullets: [
+          { title: 'Where the noise is', text: 'Under the hood when the engine is cold, under the middle of the car, or back by the bumper.' },
+          { title: 'What changed', text: 'Louder after a bump, a new rattle on 3300 South or State Street, or a smell with the windows up.' },
+          { title: 'Whether you smell it inside', text: 'Fumes in the cabin matter more than the noise. Tell us that first.' }
+        ]
+      },
+      {
+        heading: 'What Our Exhaust Inspection and Repair Covers',
+        intro: 'Every exhaust visit starts with the car on a lift. We inspect from the manifold to the tailpipe before we quote a price. The work includes:',
+        bullets: [
+          'Muffler Repair',
+          'Muffler Replacement',
+          'Exhaust Pipe Replacement',
+          'Exhaust Manifold Repair',
+          'Custom Exhaust Welding',
+          'Flex Pipe Replacement'
+        ],
+        link: { text: 'See Welding Services', href: '/services/welding-services-near-south-salt-lake-ut' }
+      },
+      {
+        heading: 'Just off I-15 and 3300 South. Find the Leak Before You Buy a System.',
+        paragraphs: [
+          'We are at 144 W Crystal Ave, South Salt Lake, UT 84115, between I-15 and State Street, a few minutes from the 3300 South exit. I-80 joins I-15 just north of here. Use Get Directions for the turns from wherever you are starting.',
+          'A loud exhaust you are covering with the radio is getting worse, and a broken hanger left alone will crack the next joint. If fumes are in the cabin, call before you keep driving. Repairs over $1,000 include the tow to our shop.'
+        ],
+        ctas: [
+          { label: 'Call (801) 485-4089', href: 'tel:+18014854089', primary: true },
+          { label: 'Text Us Now', href: 'sms:8014854089' }
+        ],
+        hoursLine: 'Mon-Fri 9:00 AM to 5:30 PM | Sat by appointment | Free towing on repairs over $1,000'
+      }
+    ]
   }
 };
 
